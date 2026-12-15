@@ -1,88 +1,105 @@
-# FaSub
+<div align="center">
 
-**English:** Live Persian subtitles for YouTube and other HTML5 videos (Firefox). It translates the video's existing captions into Persian offline on your device (Mozilla's Bergamot engine); optionally, with your own Gemini or Microsoft Translator key, online. No accounts, no analytics. Licensed MPL-2.0. See `PRIVACY.md`, `THIRD_PARTY_NOTICES.md`, and `SOURCE-BUILD.md` (build instructions for reviewers).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="design/icon-dark.svg">
+  <img src="design/icon-light.svg" width="96" height="96" alt="آرم FaSub: حرف «ف» در قاب گرد">
+</picture>
 
-- `npm run build` builds the developer version (includes an opt-in, unofficial Google Translate provider).
-- `npm run build:public` builds the version published on addons.mozilla.org (without it).
-- Publishing steps: `docs/publishing/PUBLISHING.md`.
+# FaSub — زیرنویس فارسی
 
----
+**زیرنویس فارسی زنده روی ویدیو، برای فایرفاکس.**
+ترجمه‌ی پیش‌فرض آفلاین و روی دستگاه خودتان انجام می‌شود.
 
-# FaSub — مرحله‌ی ۲ (ترجمه‌ی آنلاین + جابه‌جایی خودکار)
+[English](#english) · [نصب](#نصب) · [حریم خصوصی](PRIVACY.md) · [مجوز](LICENSE)
 
-نسخه‌ی 0.6.0: آیکن نوار ابزار (روشن و تیره) و نمایش همه‌ی بخش‌ها هنگام بازشدن popup. نسخه‌ی 0.5.0: رابط و متن‌های بازطراحی‌شده (راست‌به‌چپ، Vazirmatn، حالت روشن و تیره، دسترس‌پذیر). طرح و دلیل انتخاب‌ها: `docs/design.md`. تولید زیرنویس از صدا به درخواست شما حذف شد، پس پخش زنده‌ی بدون زیرنویس پیام «زیرنویس ندارد» می‌دهد.
+</div>
 
-## ساخت
-نیاز: Node.js 22 یا جدیدتر. اگر آیکن را عوض کردید: `npm run icons`.
+## FaSub چیست؟
+
+FaSub زیرنویس ویدیو را خط‌به‌خط به فارسی ترجمه می‌کند و درست روی خود ویدیو، راست‌به‌چپ و با فونت Vazirmatn نشان می‌دهد. نیازی به حساب کاربری و کلید API نیست؛ پیش‌فرض ترجمه‌ی آفلاین است و هیچ چیز از دستگاه شما بیرون نمی‌رود.
+
+<!-- جای عکس صفحه: بعد از گرفتن عکس‌ها در docs/screenshots بگذارید و اینجا پیوند بدهید. -->
+
+## ویژگی‌ها
+
+- **یوتیوب:** زیرنویسی را که خود پلیر می‌گیرد (دستی یا خودکار) ترجمه می‌کند. ویدیوی بعدی بدون بارگذاری صفحه، Shorts، تمام‌صفحه، سرعت پخش، جلو و عقب‌زدن و تبلیغ را مدیریت می‌کند. اگر ویدیو خودش زیرنویس فارسی داشته باشد، همان را نشان می‌دهد.
+- **سایت‌های دیگر:** روی هر ویدیوی HTML5 که زیرنویس دارد (`TextTrack` یا فایل VTT و SRT) کار می‌کند. هر سایت را خودتان یکی‌یکی فعال می‌کنید.
+- **ترجمه‌ی آفلاین:** انگلیسی به فارسی با موتور Bergamot و مدل Mozilla، داخل خود افزونه.
+- **ترجمه‌ی آنلاین (اختیاری):** با کلید API خودتان (Gemini یا Microsoft Translator) برای کیفیت بهتر و زبان‌های دیگر. اگر سرویس کند باشد، خطا بدهد یا سهمیه‌اش تمام شود، افزونه همان لحظه به ترجمه‌ی آفلاین برمی‌گردد و بعد از رفع مشکل خودکار به آنلاین برمی‌گردد.
+- **رابط ساده:** کلید روشن/خاموش، یک نشانگر وضعیت که مثل خود زیرنویس نمایش داده می‌شود، و جای کلید API. راست‌به‌چپ، حالت روشن و تیره، برچسب و فوکوس صفحه‌کلید و کنتراست رنگ‌ها با تست خودکار بررسی شده‌اند.
+
+## نصب
+
+شرط: Firefox دسکتاپ نسخه‌ی ۱۴۲ یا بالاتر.
+
+- **از Releases:** آخرین فایل `.xpi` امضاشده را از بخش [Releases](../../releases) همین مخزن بگیرید و در فایرفاکس باز کنید.
+<!-- بعد از انتشار در Firefox Add-ons (AMO)، یک بولت با پیوند افزونه اینجا اضافه کنید. -->
+- **از سورس:** مراحل در [راهنمای توسعه](docs/DEVELOPMENT.md) و [`SOURCE-BUILD.md`](SOURCE-BUILD.md) است.
+
+## طرز استفاده
+
+۱. یک ویدیوی یوتیوب با زیرنویس انگلیسی باز کنید. چند ثانیه بعد زیرنویس فارسی روی ویدیو می‌آید و افزونه خودش زیرنویس پلیر را روشن می‌کند.
+۲. روی آیکن افزونه بزنید تا وضعیت را ببینید یا آن را خاموش کنید.
+۳. **سایت دیگر:** در popup روی «فعال‌سازی برای این سایت» بزنید. فایرفاکس فقط برای همان سایت اجازه می‌پرسد. اگر پخش‌کننده در iframe از دامنه‌ی دیگری است، popup همان دامنه را هم به‌صورت دکمه نشان می‌دهد.
+۴. **ترجمه‌ی آنلاین:** در popup بخش «ترجمه‌ی آنلاین» کلید API خودتان را بگذارید. بدون کلید، همه‌چیز آفلاین می‌ماند.
+
+## محدودیت‌ها
+
+- فقط زیرنویسی را ترجمه می‌کند که ویدیو یا سایت می‌دهد. **از صدا زیرنویس نمی‌سازد**، پس پخش زنده‌ی بدون زیرنویس چیزی برای ترجمه ندارد.
+- ترجمه‌ی آفلاین فقط از **انگلیسی** است. زبان‌های دیگر به ترجمه‌ی آنلاین نیاز دارند.
+- کیفیت ترجمه‌ی آفلاین متوسط است. جمله‌های ساده خوب‌اند و متن فنی گاهی خراب می‌شود.
+- در یوتیوب به ساختار داخلی پلیر وابسته است و ممکن است با تغییر یوتیوب خراب شود.
+- سایت‌های دیگر: ویدیوی داخل Shadow DOM، تمام‌صفحه‌ی خود عنصر `<video>`، و فایل زیرنویس cross-origin بدون CORS پشتیبانی نمی‌شود. پخش‌کننده‌هایی که زیرنویس را خودشان رسم می‌کنند ممکن است زیرنویس اصلی را کنار فارسی نشان دهند.
+- تا اینجا فقط روی Firefox دسکتاپ (Ubuntu) آزمایش شده است.
+
+## حریم خصوصی
+
+بدون حساب، بدون تحلیل و بدون ردیابی. فقط اگر خودتان کلید API بگذارید، **متن زیرنویس** (نه صدا و نه نشانی صفحه) به سرویسی که انتخاب کرده‌اید فرستاده می‌شود. کلیدها فقط روی دستگاه شما ذخیره می‌شوند. جزئیات: [`PRIVACY.md`](PRIVACY.md).
+
+## ساخت و تست
 
 ```bash
 npm ci
-npm run fetch-models   # مدل en→fa از مخزن GitHub خود Mozilla با بررسی SHA-256
-# اگر دانلود خطا داد: سه فایلی را که چاپ می‌شود با مرورگر بگیرید و بعد:
-# npm run fetch-models -- ~/Downloads
-npm test
-npm run build && npm run lint:ext
-npx web-ext build --source-dir dist --overwrite-dest
+npm run fetch-models     # مدل en→fa، با بررسی SHA-256
+npm test                 # تست‌های واحد، دسترس‌پذیری و کنتراست
+npm run build            # نسخه‌ی توسعه (dist/)
+npm run build:public     # نسخه‌ی عمومی AMO (dist-public/)
 ```
+نسخه‌ی توسعه یک ارائه‌دهنده‌ی اختیاری و غیررسمی (Google Translate رایگان) هم دارد که در نسخه‌ی عمومی نیست. تست دستی، نصب موقت و امضا: [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md). انتشار: [`docs/publishing/PUBLISHING.md`](docs/publishing/PUBLISHING.md). طراحی رابط: [`docs/design.md`](docs/design.md).
 
-## نصب موقت (برای تست)
-۱. `about:debugging#/runtime/this-firefox` → Load Temporary Add-on
-۲. فایل zip داخل `web-ext-artifacts/` را انتخاب کنید (در Snap انتخاب خود zip مطمئن‌تر از manifest.json است).
-۳. تب‌های یوتیوب را دوباره بارگذاری کنید.
+## مشارکت
 
-## نصب دائمی (امضا، بدون انتشار عمومی)
-۱. در addons.mozilla.org حساب بسازید و از «Manage API Keys» کلید بگیرید.
-۲. سورس را برای بازبینی Mozilla بسته‌بندی و امضا کنید:
+مشکل یا پیشنهاد را در [Issues](../../issues) بنویسید. برای گزارش خطا بنویسید: نسخه‌ی فایرفاکس، سیستم‌عامل، آدرس ویدیو یا سایت، و متن وضعیت popup. اگر خواستید کد بدهید، پیش از تغییر `npm test` را اجرا کنید؛ تست و lint باید سبز باشند.
 
-```bash
-zip -r /tmp/fasub-src.zip . -x "node_modules/*" "dist/*" "models/*" "web-ext-artifacts/*"
-export WEB_EXT_API_KEY=...  WEB_EXT_API_SECRET=...
-npx web-ext sign --source-dir dist --channel unlisted --upload-source-code /tmp/fasub-src.zip
-```
-۳. فایل `.xpi` امضاشده را از `web-ext-artifacts/` در فایرفاکس باز کنید.
-کلید AMO را در فایل یا گیت نگذارید.
+## مجوز و سپاس
 
-## حذف
-`about:addons` → FaSub → Remove
+کد FaSub با [Mozilla Public License 2.0](LICENSE) منتشر شده است. اجزای ثالث و مجوزشان در [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) آمده است:
 
-## تست دستی روی سیستم شما
-- ویدیوی انگلیسی با زیرنویس دستی، و یکی با زیرنویس خودکار
-- ویدیوی دارای زیرنویس فارسی
-- توقف، جلو و عقب، سرعت ۲ برابر، تمام‌صفحه
-- رفتن به ویدیوی بعد بدون بارگذاری صفحه، Shorts، تبلیغ، پخش زنده
-- زمان ظاهرشدن اولین خط را اندازه بگیرید (هدف زیر ۲ ثانیه)
-خطاها: `about:debugging` → Inspect (پس‌زمینه) و Console خود صفحه.
+- موتور ترجمه‌ی [Bergamot](https://github.com/browsermt/bergamot-translator) و مدل‌های [Mozilla Translations](https://github.com/mozilla/firefox-translations-models)
+- فونت [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (SIL OFL 1.1)
 
-## ترجمه‌ی آنلاین (اختیاری)
-۱. کلید Gemini را از Google AI Studio بگیرید (aistudio.google.com/apikey)، یا کلید و منطقه‌ی یک منبع Translator در Azure.
-۲. روی آیکن افزونه → «ترجمه‌ی آنلاین» کلید را بنویسید و «ذخیره» بزنید. فایرفاکس اجازه‌ی دسترسی به آن سرویس و ارسال محتوای وب‌سایت را می‌پرسد؛ بدون تأیید کلید ذخیره نمی‌شود.
-۳. نام مدل پیش‌فرض `gemini-3.5-flash-lite` است و قابل تغییر.
-- ترتیب: Gemini، بعد Microsoft، بعد آفلاین. خطا، کندی (۳ ثانیه برای خط نزدیک به پخش، ۱۰ ثانیه برای پیش‌ترجمه)، یا تمام‌شدن سهمیه فوراً آفلاین می‌شود و بعد از مدتی خودکار به آنلاین برمی‌گردد.
-- سهمیه‌ی رایگان Gemini کم است (در یک گزارش برای مدل‌های Flash حدود ۵ درخواست در دقیقه و ۲۰ در روز دیده شد). سهمیه‌ی مدل خودتان را در صفحه‌ی rate-limit در AI Studio ببینید.
-- **Google Translate رایگان (بدون کلید):** در popup روشن می‌شود و پیش‌فرض خاموش است. این سرویس غیررسمی است و در شرایط API گوگل نیست؛ ممکن است هر زمان قطع یا محدود شود (از سپتامبر ۲۰۲۶ گزارش‌هایی از خطای 429 برای این endpoint هست). با خطا خودکار آفلاین می‌شود و با فاصله‌ی زیاد دوباره امتحان می‌کند. اولویتش بعد از Gemini و Microsoft است.
-- با ترجمه‌ی آنلاین (کلید یا Google رایگان)، زیرنویس زبان‌های غیرانگلیسی هم مستقیم به فارسی ترجمه می‌شود. بدون کلید فقط انگلیسی.
+---
 
-## تست دستی مرحله‌ی ۲
-- بدون کلید: همه‌چیز مثل مرحله‌ی ۱ باشد.
-- با کلید Gemini: وضعیت «ترجمه‌ی آنلاین (Gemini)» شود و ظاهر زیرنویس همان باشد.
-- Google رایگان (بدون هیچ کلید): روشن کنید و ببینید وضعیت «ترجمه‌ی آنلاین (Google…)» می‌شود یا آفلاین می‌ماند. اگر آفلاین ماند، خطای popup یا Console پس‌زمینه را بفرستید.
-- کلید را عمداً غلط بزنید: باید آفلاین بماند و وضعیت «کلید یا تنظیمات نامعتبر» را نشان دهد.
-- اینترنت را قطع کنید و ویدیو را ادامه دهید: زیرنویس نباید جا بیفتد.
-- ویدیوی آلمانی (یا غیرانگلیسی) بدون زیرنویس انگلیسی، با کلید و بدون کلید.
+<a id="english"></a>
 
-## سایت‌های دیگر (مرحله‌ی ۴)
-۱. در صفحه‌ای که ویدیو دارد روی آیکن افزونه بزنید → «فعال‌سازی برای این سایت». فایرفاکس فقط برای همان سایت اجازه می‌پرسد.
-۲. اگر پخش‌کننده در iframe از دامنه‌ی دیگر است، popup همان دامنه را هم به‌صورت دکمه نشان می‌دهد؛ جداگانه فعالش کنید.
-۳. افزونه زیرنویس خود سایت را می‌خواند: اول `TextTrack`، بعد فایل `<track src>` (VTT یا SRT). انتخاب: فارسی، بعد دستی انگلیسی، بعد دستی زبان دیگر، بعد خودکار.
-۴. غیرفعال‌سازی: همان دکمه، یا `about:addons` → FaSub → Permissions.
-- صفحه‌ی تست: `docs/site-test` (راهنما داخل `index.html` است).
+## English
 
-## محدودیت‌ها
-- ویدیوهای داخل Shadow DOM، و تمام‌صفحه‌ی خود عنصر `<video>` (به‌جای صفحه) پشتیبانی نمی‌شوند.
-- پخش‌کننده‌هایی که زیرنویس را خودشان با DOM رسم می‌کنند (مثل video.js) ممکن است زیرنویس اصلی را کنار فارسی نشان دهند.
-- فایل زیرنویس cross-origin بدون CORS قابل خواندن نیست؛ وضعیت همین را می‌گوید.
-- زیرنویس‌هایی که پخش‌کننده با رمز یا درخواست‌های ویژه می‌گیرد (مثل یوتیوب) فقط برای یوتیوب پیاده شده است.
-- افزونه برای گرفتن متن، زیرنویس پلیر را روشن می‌کند و بعد از خاموش‌کردن افزونه روشن می‌ماند.
+**FaSub shows live Persian (Farsi) subtitles over videos in Firefox.** It translates the video's existing captions line by line and draws them right-to-left on the video. By default the translation is **offline and runs on your device**: no account, no API key, nothing leaves your computer.
 
-## مجوزها و مجوز نشر
-مدل‌ها و موتور Bergamot: MPL-2.0 · فونت Vazirmatn: OFL
+**Features**
+
+- **YouTube:** reads the captions the player already loads (manual or automatic). Handles Shorts, in-page navigation, fullscreen, playback speed, seeking and ads. If the video has its own Persian captions, it shows those.
+- **Other sites:** any HTML5 video with subtitles (`TextTrack`, VTT or SRT). You enable each site yourself, one at a time.
+- **Offline translation:** English → Persian with the Bergamot engine and Mozilla's model, bundled in the add-on.
+- **Optional online translation:** with your own Gemini or Microsoft Translator API key, for better quality and other source languages. If the service is slow, fails or runs out of quota, FaSub switches to offline translation at once and returns to online later.
+- **Simple interface:** on/off switch, a status bar styled like the subtitle itself, and the API-key section. Right-to-left, light and dark themes; labels, keyboard focus and colour contrast are covered by automated tests.
+
+**Install** (Firefox desktop 142 or newer): download the signed `.xpi` from [Releases](../../releases), or build from source (`SOURCE-BUILD.md`, `docs/DEVELOPMENT.md`).
+
+**Limits:** it translates captions that exist; it does **not** generate subtitles from audio. Offline translation is English-only; other languages need an online key. Offline quality is moderate. YouTube support depends on the player's internals and may break when YouTube changes. Tested so far on Firefox desktop (Ubuntu) only.
+
+**Privacy:** no accounts, analytics or tracking. Only if you add an API key, the subtitle **text** (not audio, not page URLs) is sent to the service you chose. Keys stay on your device. See [`PRIVACY.md`](PRIVACY.md).
+
+**Build and test:** `npm ci && npm run fetch-models && npm test && npm run build:public`.
+
+**License:** [MPL-2.0](LICENSE). Third-party components: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
