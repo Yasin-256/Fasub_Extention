@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:04.000
+Hello, and welcome to this short test.
+
+00:00:04.500 --> 00:00:08.000
+If you can read this in Persian, the extension works on this page.
+
+00:00:08.500 --> 00:00:12.000
+<i>Markup</i> in cues is removed &amp; entities are decoded.

@@ -1,0 +1,34 @@
+{
+  "name": "fasub",
+  "version": "0.4.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "fetch-models": "node scripts/fetch-models.mjs",
+    "build": "npm run typecheck && node scripts/build.mjs",
+    "lint:ext": "web-ext lint --source-dir dist --self-hosted",
+    "icons": "node scripts/make-icons.mjs",
+    "build:public": "npm run typecheck && node scripts/build.mjs --public",
+    "lint:ext:public": "web-ext lint --source-dir dist-public --self-hosted",
+    "package:firefox": "npm run build:public && web-ext build --source-dir dist-public --artifacts-dir web-ext-artifacts --overwrite-dest"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/firefox-webext-browser": "143.0.1",
+    "@types/node": "22.15.0",
+    "@types/pngjs": "^6.0.5",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.0.1",
+    "pngjs": "^7.0.0",
+    "typescript": "5.9.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.1",
+    "web-ext": "10.8.0"
+  },
+  "dependencies": {
+    "@browsermt/bergamot-translator": "0.4.9",
+    "vazirmatn": "33.0.3"
+  }
+}

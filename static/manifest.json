@@ -1,0 +1,102 @@
+{
+  "manifest_version": 3,
+  "name": "FaSub",
+  "version": "0.6.0",
+  "description": "زیرنویس زنده‌ی فارسی برای یوتیوب و ویدیوهای HTML5 (ترجمه‌ی آفلاین/آنلاین)",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{623469d2-e4f8-4fb4-a558-8518ba822b64}",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ],
+        "optional": [
+          "websiteContent"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "scripting",
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "webRequestFilterResponse"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "page.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "زیرنویس فارسی",
+    "default_icon": {
+      "16": "icons/icon-light-16.png",
+      "32": "icons/icon-light-32.png"
+    },
+    "theme_icons": [
+      {
+        "light": "icons/icon-dark-16.png",
+        "dark": "icons/icon-light-16.png",
+        "size": 16
+      },
+      {
+        "light": "icons/icon-dark-32.png",
+        "dark": "icons/icon-light-32.png",
+        "size": 32
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/Vazirmatn-Regular.woff2"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com https://api.cognitive.microsofttranslator.com https://translate.googleapis.com; style-src 'self'; font-src 'self'; img-src 'self'"
+  },
+  "optional_host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.cognitive.microsofttranslator.com/*",
+    "https://translate.googleapis.com/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "icons": {
+    "16": "icons/icon-light-16.png",
+    "32": "icons/icon-light-32.png",
+    "48": "icons/icon-light-48.png",
+    "128": "icons/icon-light-128.png"
+  }
+}

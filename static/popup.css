@@ -1,0 +1,100 @@
+/* Tokens. Every pair used below is checked against WCAG AA by tests/design.test.ts. */
+:root {
+  color-scheme: light dark;
+  --hit: 44px;
+  --text: #1C2340;
+  --muted: #4A5275;
+  --bg: #F4F6FB;
+  --surface: #FFFFFF;
+  --border: #7A83A6;
+  --brand: #1B2A6B;
+  --on-brand: #FFFFFF;
+  --accent: #0B7C88;
+  --ok: #0A6B4F;
+  --warn: #8A4B00;
+  --bad: #B3261E;
+  --cap: #141A3A;
+  --cap-text: #FFFFFF;
+  --cap-ok: #5FE3A8;
+  --cap-warn: #F2B25C;
+  --cap-idle: #AAB3D6;
+  --focus: #1B2A6B;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #E8ECF8;
+    --muted: #AAB3D6;
+    --bg: #0F1329;
+    --surface: #171C38;
+    --border: #7C86B0;
+    --brand: #46D3DF;
+    --on-brand: #0B1230;
+    --accent: #46D3DF;
+    --ok: #56D9A8;
+    --warn: #F2B25C;
+    --bad: #FF8A80;
+    --cap: #0A0E22;
+    --focus: #46D3DF;
+  }
+}
+
+@font-face { font-family: "Vazirmatn"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Vazirmatn-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Vazirmatn"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/Vazirmatn-SemiBold.woff2") format("woff2"); }
+
+* { box-sizing: border-box; }
+body { margin: 0; width: 340px; background: var(--bg); color: var(--text); font: 400 14px/1.7 "Vazirmatn", sans-serif; }
+main { display: flex; flex-direction: column; gap: 12px; padding: 14px; }
+main > * { min-width: 0; }
+h1, h2 { margin: 0; font-weight: 600; }
+h1 { flex: 1; font-size: 18px; }
+h1 label { display: block; cursor: pointer; }
+h2 { font-size: 16px; }
+p { margin: 0; overflow-wrap: anywhere; }
+.hint, .msg { font-size: 12.5px; color: var(--muted); }
+.msg { min-height: 1.7em; }
+.msg[data-kind="ok"] { color: var(--ok); }
+.msg[data-kind="bad"] { color: var(--bad); }
+
+.top { display: flex; align-items: center; gap: 10px; min-height: var(--hit); }
+.logo { flex: none; width: 28px; height: 28px; margin-left: 10px; }           /* the popup is always right-to-left, so the end side is the left */
+
+/* The one distinctive element: the status looks like the subtitle it controls. */
+.cap { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 14px; border-radius: 10px; background: var(--cap); color: var(--cap-text); font-size: 15px; line-height: 1.7; }
+.cap > span:last-child { flex: 1; min-width: 0; }
+.shape { flex: none; width: 12px; height: 12px; margin-left: 12px; background: var(--cap-idle); border-radius: 50%; }
+.cap[data-level="ok"] .shape { background: var(--cap-ok); }
+.cap[data-level="warn"] .shape { background: var(--cap-warn); border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.cap[data-level="idle"] .shape { background: transparent; border: 2px solid var(--cap-idle); }
+.cap[data-level="off"] .shape { background: var(--cap-idle); border-radius: 2px; height: 4px; }
+
+.switch { appearance: none; position: relative; flex: none; width: 52px; height: 30px; margin: 7px 0; border: 2px solid var(--border); border-radius: 15px; background: var(--surface); cursor: pointer; }
+.switch::before { content: ""; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--border); transition: right 120ms; }
+.switch:checked { background: var(--accent); border-color: var(--accent); }
+.switch:checked::before { right: 25px; background: var(--surface); }
+
+button { min-height: var(--hit); padding: 0 16px; border: 2px solid var(--border); border-radius: 8px; background: transparent; color: var(--text); font: 600 14px/1 "Vazirmatn", sans-serif; cursor: pointer; }
+button.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.row > button { flex: 1 1 0; }
+.col { display: flex; flex-direction: column; gap: 8px; }
+
+input[type="text"], input[type="password"] { display: block; width: 100%; max-width: 100%; min-height: var(--hit); margin: 4px 0 6px; padding: 0 10px; border: 2px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: 400 14px/1.7 "Vazirmatn", sans-serif; }
+label { display: block; font-weight: 600; }
+.check { display: flex; align-items: center; gap: 10px; min-height: var(--hit); cursor: pointer; }
+.check input { width: 22px; height: 22px; accent-color: var(--accent); }
+.field { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+
+details { border-radius: 10px; }
+summary { display: flex; align-items: center; min-height: var(--hit); font-weight: 600; cursor: pointer; }
+.panel { padding: 0 14px 12px; border: 2px solid var(--border); background: var(--surface); }
+.nested { margin-top: 8px; border-top: 1px solid var(--border); }
+.more summary { font-weight: 400; color: var(--muted); }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) {
+  .cap { border: 1px solid CanvasText; }
+  .switch:checked { background: Highlight; }
+  .shape { forced-color-adjust: none; }
+}

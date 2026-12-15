@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>زیرنویس فارسی</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <picture>
+      <source srcset="logo-dark.svg" media="(prefers-color-scheme: dark)">
+      <img class="logo" src="logo.svg" alt="" width="28" height="28">
+    </picture>
+    <h1><label for="on">زیرنویس فارسی</label></h1>
+    <input type="checkbox" id="on" class="switch" role="switch">
+  </header>
+
+  <div id="status" class="cap" role="status" data-level="idle">
+    <span class="shape" aria-hidden="true"></span>
+    <span id="statusText">یک ویدیو باز کنید تا زیرنویس فارسی شروع شود.</span>
+  </div>
+  <details class="more" id="more" open>
+    <summary>جزئیات</summary>
+    <p id="detail" class="hint" dir="auto"></p>
+  </details>
+
+  <section id="siteBox" aria-labelledby="siteTitle">
+    <h2 id="siteTitle">این سایت</h2>
+    <p id="siteState" class="msg" role="status"></p>
+    <div class="row">
+      <button type="button" id="siteOn" class="primary" hidden>فعال‌سازی برای این سایت</button>
+      <button type="button" id="siteOff" hidden>غیرفعال‌سازی این سایت</button>
+    </div>
+    <div id="frames" class="col"></div>
+  </section>
+
+  <details id="online" class="panel" open>
+    <summary>ترجمه‌ی آنلاین (اختیاری)</summary>
+    <p class="hint" id="privacy">فقط متن زیرنویس به سرویس فرستاده می‌شود، نه صدا. بدون کلید، ترجمه آفلاین می‌ماند و چیزی بیرون نمی‌رود.</p>
+
+    <div class="field">
+      <label for="gkey">کلید API در Gemini</label>
+      <input type="password" id="gkey" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="ghelp gstate">
+      <p class="hint" id="ghelp">کلید را از Google AI Studio بگیرید. در لایه‌ی رایگان، گوگل ممکن است از متن برای بهبود محصولاتش استفاده کند.</p>
+      <div class="row">
+        <button type="button" id="gsave" class="primary">ذخیره</button>
+        <button type="button" id="grem">حذف کلید</button>
+      </div>
+      <p class="msg" id="gstate" role="status"></p>
+    </div>
+
+    <details class="nested" open>
+      <summary>سرویس‌های دیگر و تنظیمات</summary>
+
+      <div class="field">
+        <label for="gmodel">نام مدل Gemini</label>
+        <input type="text" id="gmodel" dir="ltr" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="field">
+        <label for="mkey">کلید API در Microsoft Translator</label>
+        <input type="password" id="mkey" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="mstate">
+        <label for="mregion">منطقه‌ی Azure (اختیاری)</label>
+        <input type="text" id="mregion" dir="ltr" autocomplete="off" spellcheck="false">
+        <div class="row">
+          <button type="button" id="msave" class="primary">ذخیره</button>
+          <button type="button" id="mrem">حذف کلید</button>
+        </div>
+        <p class="msg" id="mstate" role="status"></p>
+      </div>
+
+      <!--google-free-->
+      <div class="field">
+        <label class="check" for="gfree"><input type="checkbox" id="gfree" aria-describedby="fhelp"> استفاده از Google Translate رایگان</label>
+        <p class="hint" id="fhelp">بدون کلید و غیررسمی است؛ ممکن است هر زمان قطع یا محدود شود. اولویتش از کلیدهای بالا کمتر است.</p>
+        <p class="msg" id="fstate" role="status"></p>
+      </div>
+      <!--/google-free-->
+    </details>
+  </details>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>
